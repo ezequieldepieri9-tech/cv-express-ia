@@ -4,7 +4,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 import { cvInputSchema, orderIdSchema } from "./cv.schema";
-import { GeminiNotConfiguredError, writeCvWithGemini } from "./gemini.server";
+import { GroqNotConfiguredError, writeCvWithGroq } from "./groq.server";
 import {
   MercadoPagoNotConfiguredError,
   createCheckoutPreference,
@@ -19,11 +19,11 @@ export const generateCv = createServerFn({ method: "POST" })
   .inputValidator((data) => cvInputSchema.parse(data))
   .handler(async ({ data }): Promise<{ ok: true; id: string } | Failure> => {
     try {
-      const content = await writeCvWithGemini(data);
+      const content = await writeCvWithGroq(data);
       const id = await createOrder(data, content);
       return { ok: true, id };
     } catch (error) {
-      if (error instanceof GeminiNotConfiguredError) {
+      if (error instanceof GroqNotConfiguredError) {
         return { ok: false, error: "La redacción con IA todavía no está configurada." };
       }
       console.error(error);

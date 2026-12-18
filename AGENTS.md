@@ -36,4 +36,4 @@ use the editor.
 - A payment changes an order only through `applyPayment` in `src/lib/mercadopago.server.ts`, reached from both the webhook and the return-path check, and the rule itself is `paymentCoversOrder`; why: notifications get lost and are unsigned, so status and amount are always re-read from Mercado Pago.
 - The clean PDF is generated on the server (`/api/cv-pdf/$id`) and only for paid orders; why: the download gate must not depend on browser code.
 - The price and currency live in `src/lib/pricing.ts`; why: one source for the UI, the order and the payment check.
-- AI writing calls Google Gemini directly with the user's own `GEMINI_API_KEY`, and payments use the user's own `MP_ACCESS_TOKEN`; why: the user asked for those variables.
+- AI writing calls the Groq API directly (model set in `src/lib/groq.server.ts`) with the user's own `GROQ_API_KEY`, and payments use the user's own `MP_ACCESS_TOKEN`; why: the user asked for those variables.
