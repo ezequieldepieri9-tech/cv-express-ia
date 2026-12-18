@@ -72,29 +72,43 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-sheet: var(--sheet);
+  --color-sheet-foreground: var(--sheet-foreground);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --shadow-sheet: var(--sheet-shadow);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.75rem;
+  /* Papel y tinta: fondo cálido, tinta azul profundo, cobalto y un resaltador lima para el pago. */
+  --background: oklch(0.975 0.008 85);
+  --foreground: oklch(0.22 0.03 265);
+  --card: oklch(0.995 0.003 85);
+  --card-foreground: oklch(0.22 0.03 265);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
+  --primary: oklch(0.42 0.19 268);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --secondary: oklch(0.94 0.012 85);
+  --secondary-foreground: oklch(0.22 0.03 265);
+  --muted: oklch(0.94 0.012 85);
+  --muted-foreground: oklch(0.48 0.025 265);
+  --accent: oklch(0.93 0.03 268);
+  --accent-foreground: oklch(0.3 0.12 268);
+  --highlight: oklch(0.9 0.17 108);
+  --highlight-foreground: oklch(0.24 0.05 120);
+  --sheet: oklch(1 0 0);
+  --sheet-foreground: oklch(0.2 0.02 265);
+  --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.89 0.012 85);
+  --input: oklch(0.86 0.014 85);
+  --ring: oklch(0.42 0.19 268);
+  --sheet-shadow: 0 30px 60px -30px color-mix(in oklab, var(--foreground) 35%, transparent),
+    0 2px 6px color-mix(in oklab, var(--foreground) 8%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -112,6 +126,10 @@
 
 .dark {
   color-scheme: dark;
+  --highlight: oklch(0.9 0.17 108);
+  --highlight-foreground: oklch(0.24 0.05 120);
+  --sheet: oklch(1 0 0);
+  --sheet-foreground: oklch(0.2 0.02 265);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -154,5 +172,18 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+}
+
+/* Hoja A4: todo el contenido escala con el ancho de la hoja. */
+.cv-sheet {
+  container-type: inline-size;
+}
+
+.cv-page {
+  min-height: 141.4cqw;
+  padding: 8.5cqw 9cqw;
+  font-size: 1.72cqw;
+  line-height: 1.5;
 }

@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CrearRouteImport } from './routes/crear'
+import { Route as CvIdRouteImport } from './routes/cv.$id'
+import { Route as ApiCvPdfIdRouteImport } from './routes/api/cv-pdf.$id'
+import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CrearRoute = CrearRouteImport.update({
+  id: '/crear',
+  path: '/crear',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CvIdRoute = CvIdRouteImport.update({
+  id: '/cv/$id',
+  path: '/cv/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCvPdfIdRoute = ApiCvPdfIdRouteImport.update({
+  id: '/api/cv-pdf/$id',
+  path: '/api/cv-pdf/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMercadopagoWebhookRoute =
+  ApiPublicMercadopagoWebhookRouteImport.update({
+    id: '/api/public/mercadopago-webhook',
+    path: '/api/public/mercadopago-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/crear': typeof CrearRoute
+  '/cv/$id': typeof CvIdRoute
+  '/api/cv-pdf/$id': typeof ApiCvPdfIdRoute
+  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/crear': typeof CrearRoute
+  '/cv/$id': typeof CvIdRoute
+  '/api/cv-pdf/$id': typeof ApiCvPdfIdRoute
+  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/crear': typeof CrearRoute
+  '/cv/$id': typeof CvIdRoute
+  '/api/cv-pdf/$id': typeof ApiCvPdfIdRoute
+  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/crear'
+    | '/cv/$id'
+    | '/api/cv-pdf/$id'
+    | '/api/public/mercadopago-webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/crear'
+    | '/cv/$id'
+    | '/api/cv-pdf/$id'
+    | '/api/public/mercadopago-webhook'
+  id:
+    | '__root__'
+    | '/'
+    | '/crear'
+    | '/cv/$id'
+    | '/api/cv-pdf/$id'
+    | '/api/public/mercadopago-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CrearRoute: typeof CrearRoute
+  CvIdRoute: typeof CvIdRoute
+  ApiCvPdfIdRoute: typeof ApiCvPdfIdRoute
+  ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/crear': {
+      id: '/crear'
+      path: '/crear'
+      fullPath: '/crear'
+      preLoaderRoute: typeof CrearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cv/$id': {
+      id: '/cv/$id'
+      path: '/cv/$id'
+      fullPath: '/cv/$id'
+      preLoaderRoute: typeof CvIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cv-pdf/$id': {
+      id: '/api/cv-pdf/$id'
+      path: '/api/cv-pdf/$id'
+      fullPath: '/api/cv-pdf/$id'
+      preLoaderRoute: typeof ApiCvPdfIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mercadopago-webhook': {
+      id: '/api/public/mercadopago-webhook'
+      path: '/api/public/mercadopago-webhook'
+      fullPath: '/api/public/mercadopago-webhook'
+      preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CrearRoute: CrearRoute,
+  CvIdRoute: CvIdRoute,
+  ApiCvPdfIdRoute: ApiCvPdfIdRoute,
+  ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

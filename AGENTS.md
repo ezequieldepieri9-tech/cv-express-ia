@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Server logic lives in `src/lib/*.functions.ts` (server function declarations) with helpers in sibling `*.server.ts`; why: keeps secrets and the admin database client out of the browser bundle.
+- CV orders are read and written only on the server with the admin client; the order's UUID in the URL is the only credential (there is no sign-in); why: the table has no browser access.
+- A payment changes an order only through `applyPayment` in `src/lib/mercadopago.server.ts`, reached from both the webhook and the return-path check, and the rule itself is `paymentCoversOrder`; why: notifications get lost and are unsigned, so status and amount are always re-read from Mercado Pago.
+- The clean PDF is generated on the server (`/api/cv-pdf/$id`) and only for paid orders; why: the download gate must not depend on browser code.
+- The price and currency live in `src/lib/pricing.ts`; why: one source for the UI, the order and the payment check.
+- AI writing calls Google Gemini directly with the user's own `GEMINI_API_KEY`, and payments use the user's own `MP_ACCESS_TOKEN`; why: the user asked for those variables.
